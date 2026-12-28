@@ -27,7 +27,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const news = $input.all().map((item, i) =>\n  `${i + 1}. ${item.json.title}\\n${item.json.contentSnippet || ''}\\n${item.json.link}`\n).join('\\n\\n');\n\nconst prompt = `You write a daily geopolitics brief called GeoBrief.\nFrom the news below, pick the 3 most important geopolitical stories.\nFor each, give a short headline, what happened, and why it matters, in simple English.\nUse only the information provided. Put each story's exact link inside < >.\nStart with \"🌍 **GeoBrief**\". Keep the whole reply under 1800 characters.\n\nDo not use numbered or bulleted lists.\nFormat each story as:\n**Headline**\nWhat happened: ...\nWhy it matters: ...\n<link>\nDo not guess outcomes or add consequences that are not stated in the news.\nIf the news does not say why a story matters, say \"Not stated in the source.\"\n\nIf two items report the same event, treat them as one story.\n\nNEWS:\n${news}`;\n\nreturn [{ json: { prompt } }];"
+        "jsCode": "const news = $input.all().map((item, i) =>\n  `${i + 1}. ${item.json.title}\\n${item.json.contentSnippet || ''}\\n${item.json.link}`\n).join('\\n\\n');\n\nconst prompt = `You write a daily geopolitics brief called GeoBrief.\nFrom the news below, pick the 3 most important geopolitical stories.\nFor each, give a short headline, what happened, and why it matters, in simple English.\nUse only the information provided. Put each story's exact link inside < >.\nStart with \"🌍 **GeoBrief**\". Keep the whole reply under 1800 characters.\n\nDo not use numbered or bulleted lists.\nFormat each story as:\n**Headline**\nWhat happened: ...\nWhy it matters: ...\n<link>\nDo not guess outcomes or add consequences that are not stated in the news.\nIf the news does not say why a story matters, leave out the \"Why it matters\" line.\nEach story must cover only one event.\n\nIf two items report the same event, treat them as one story.\n\nNEWS:\n${news}`;\n\nreturn [{ json: { prompt } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -288,7 +288,7 @@
     "timezone": "Asia/Karachi",
     "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "e0608144-6a91-4e33-9aba-22060b8c9406",
+  "versionId": "19b6381a-2cd5-4b34-92c5-49f3fb42cb8a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "26ebf7b7eae0869566928765e7029efbc1fef303c2c7595ddb449713b7a8e632"
