@@ -1,6 +1,6 @@
 # GeoBrief
 
-A daily geopolitics news brief, built with n8n and Google Gemini and delivered to Discord. Inspired by a FinSight workflow shared online.
+A daily geopolitics news brief, built with n8n and Google Gemini and delivered to Discord.
 
 ![GeoBrief workflow](workflow.png)
 
